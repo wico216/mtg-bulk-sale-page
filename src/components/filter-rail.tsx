@@ -78,13 +78,12 @@ function FilterSection({
           background: "none",
           border: "none",
           cursor: "pointer",
-          color: "var(--ink)",
+          color: "var(--ink-soft)",
           font: "inherit",
-          fontFamily: "var(--font-display)",
-          fontSize: 15,
-          fontStyle: "italic",
-          letterSpacing: "0.005em",
-          fontWeight: 400,
+          fontSize: 11,
+          fontWeight: 600,
+          letterSpacing: "0.16em",
+          textTransform: "uppercase",
         }}
       >
         <span>{title}</span>
@@ -120,8 +119,9 @@ function Checkbox({
     >
       <span
         style={{
-          width: 14,
-          height: 14,
+          width: 15,
+          height: 15,
+          borderRadius: 5,
           border: `1px solid ${checked ? "var(--accent)" : "var(--border-strong)"}`,
           background: checked ? "var(--accent)" : "transparent",
           display: "inline-flex",
@@ -384,11 +384,11 @@ function SetFilter({
               placeholder="Search sets"
               style={{
                 width: "100%",
-                padding: "6px 26px 6px 26px",
+                padding: "7px 26px 7px 26px",
                 fontSize: 12,
                 border: "1px solid var(--border)",
-                borderRadius: 3,
-                background: "var(--surface-2)",
+                borderRadius: 8,
+                background: "var(--surface)",
                 color: "var(--ink)",
                 outline: "none",
                 fontFamily: "inherit",
@@ -427,7 +427,7 @@ function SetFilter({
               padding: "6px 8px 8px",
               border: "1px solid var(--border)",
               background: "var(--surface)",
-              borderRadius: 3,
+              borderRadius: 10,
             }}
           >
             <div
@@ -581,9 +581,11 @@ export default function FilterRail({
           style={{
             background: "none",
             border: "1px solid var(--border)",
-            borderRadius: 3,
+            borderRadius: 999,
             color: "var(--ink)",
-            padding: "7px 8px",
+            width: 34,
+            height: 34,
+            padding: 0,
             cursor: "pointer",
             display: "inline-flex",
             alignItems: "center",
@@ -636,10 +638,9 @@ export default function FilterRail({
           style={{
             margin: 0,
             fontFamily: "var(--font-display)",
-            fontSize: 20,
-            fontWeight: 400,
-            letterSpacing: "0.005em",
-            fontStyle: "italic",
+            fontSize: 21,
+            fontWeight: 420,
+            letterSpacing: "-0.01em",
           }}
         >
           Filter

@@ -70,9 +70,9 @@ function HomeIntro({ meta }: { meta: CardData["meta"] }) {
 
   return (
     <section
-      className="wiko-storefront-intro"
+      className="wiko-storefront-intro wiko-gilt-edge"
       style={{
-        padding: "26px 32px 14px",
+        padding: "34px 32px 18px",
         borderBottom: "1px solid var(--border)",
         background:
           "linear-gradient(180deg, color-mix(in oklch, var(--surface) 72%, transparent), transparent)",
@@ -81,10 +81,11 @@ function HomeIntro({ meta }: { meta: CardData["meta"] }) {
       <div style={{ maxWidth: 980 }}>
         <p
           style={{
-            margin: "0 0 8px",
-            color: "var(--muted)",
-            fontSize: 11,
-            letterSpacing: "0.16em",
+            margin: "0 0 10px",
+            color: "var(--gold-soft)",
+            fontSize: 10,
+            fontWeight: 600,
+            letterSpacing: "0.24em",
             textTransform: "uppercase",
             fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
           }}
@@ -95,17 +96,17 @@ function HomeIntro({ meta }: { meta: CardData["meta"] }) {
           style={{
             margin: 0,
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(30px, 4.5vw, 48px)",
-            fontWeight: 400,
-            lineHeight: 0.95,
-            fontStyle: "italic",
+            fontSize: "clamp(34px, 5vw, 58px)",
+            fontWeight: 380,
+            lineHeight: 1,
+            letterSpacing: "-0.015em",
           }}
         >
           A trove of singles
         </h1>
         <p
           style={{
-            margin: "12px 0 0",
+            margin: "14px 0 0",
             maxWidth: 620,
             color: "var(--muted)",
             fontSize: 14,
@@ -134,7 +135,7 @@ function HomeIntro({ meta }: { meta: CardData["meta"] }) {
             display: "flex",
             flexWrap: "wrap",
             gap: "10px 28px",
-            marginTop: 16,
+            marginTop: 18,
           }}
         >
           {HOME_STEPS.map((step) => (
@@ -144,7 +145,7 @@ function HomeIntro({ meta }: { meta: CardData["meta"] }) {
             >
               <span
                 style={{
-                  color: "var(--accent)",
+                  color: "var(--gold-soft)",
                   fontSize: 10,
                   fontWeight: 700,
                   fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",

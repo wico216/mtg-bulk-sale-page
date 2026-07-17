@@ -170,8 +170,9 @@ export default function CartPageClient({ cards }: CartPageClientProps) {
           <div
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: 28,
-              fontStyle: "italic",
+              fontSize: 30,
+              fontWeight: 400,
+              letterSpacing: "-0.01em",
               color: "var(--ink)",
               marginBottom: 8,
             }}
@@ -198,13 +199,14 @@ export default function CartPageClient({ cards }: CartPageClientProps) {
               display: "inline-block",
               background: "var(--accent)",
               color: "var(--accent-fg)",
-              padding: "10px 18px",
-              borderRadius: 3,
+              padding: "11px 22px",
+              borderRadius: 999,
               fontSize: 13,
-              fontWeight: 500,
+              fontWeight: 600,
               letterSpacing: "0.02em",
               textDecoration: "none",
               fontFamily: "inherit",
+              boxShadow: "0 6px 18px color-mix(in oklch, var(--accent) 22%, transparent)",
             }}
           >
             Browse cards
@@ -241,9 +243,9 @@ export default function CartPageClient({ cards }: CartPageClientProps) {
             style={{
               margin: 0,
               fontFamily: "var(--font-display)",
-              fontSize: 32,
+              fontSize: 34,
               fontWeight: 400,
-              fontStyle: "italic",
+              letterSpacing: "-0.015em",
             }}
           >
             The Satchel
@@ -275,9 +277,9 @@ export default function CartPageClient({ cards }: CartPageClientProps) {
                 style={{
                   background: "none",
                   border: "1px solid var(--bad)",
-                  borderRadius: 3,
+                  borderRadius: 999,
                   color: "var(--bad-soft)",
-                  padding: "5px 10px",
+                  padding: "5px 12px",
                   fontSize: 11,
                   cursor: "pointer",
                   fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",

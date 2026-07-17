@@ -81,7 +81,7 @@ export default function SortBar({ cards }: SortBarProps) {
         <span
           style={{
             position: "absolute",
-            left: 12,
+            left: 15,
             top: "50%",
             transform: "translateY(-50%)",
             color: "var(--muted)",
@@ -96,18 +96,27 @@ export default function SortBar({ cards }: SortBarProps) {
           placeholder="Search cards or Scryfall syntax..."
           style={{
             width: "100%",
-            padding: "9px 12px 9px 34px",
+            padding: "10px 16px 10px 38px",
             border: "1px solid var(--border)",
-            borderRadius: 3,
-            background: "var(--surface-2)",
+            borderRadius: 999,
+            background: "var(--surface)",
             color: "var(--ink)",
             fontSize: 13,
             fontFamily: "inherit",
             boxSizing: "border-box",
             outline: "none",
+            transition: "border-color 0.15s ease, box-shadow 0.15s ease",
           }}
-          onFocus={(e) => (e.currentTarget.style.borderColor = "var(--accent)")}
-          onBlur={(e) => (e.currentTarget.style.borderColor = "var(--border)")}
+          onFocus={(e) => {
+            e.currentTarget.style.borderColor =
+              "color-mix(in oklch, var(--accent) 70%, var(--border))";
+            e.currentTarget.style.boxShadow =
+              "0 0 0 3px color-mix(in oklch, var(--accent) 16%, transparent)";
+          }}
+          onBlur={(e) => {
+            e.currentTarget.style.borderColor = "var(--border)";
+            e.currentTarget.style.boxShadow = "none";
+          }}
         />
       </div>
       <div
@@ -145,12 +154,12 @@ export default function SortBar({ cards }: SortBarProps) {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
             style={{
-              background: "var(--surface-2)",
+              background: "var(--surface)",
               color: "var(--ink)",
               border: "1px solid var(--border)",
-              padding: "6px 8px",
+              padding: "7px 10px",
               fontSize: 12,
-              borderRadius: 3,
+              borderRadius: 9,
               fontFamily: "inherit",
             }}
           >

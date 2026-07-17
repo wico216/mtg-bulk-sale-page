@@ -186,7 +186,7 @@ export default async function AdminOrdersPage({
           className="m-0"
           style={{
             fontFamily:
-              "var(--font-instrument-serif), ui-serif, Georgia, serif",
+              "var(--font-display)",
             fontWeight: 400,
             fontSize: 36,
             color: "var(--ink)",

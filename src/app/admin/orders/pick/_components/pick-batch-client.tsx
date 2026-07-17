@@ -204,7 +204,7 @@ export function PickBatchClient({
             className="m-0"
             style={{
               fontFamily:
-                "var(--font-instrument-serif), ui-serif, Georgia, serif",
+                "var(--font-display)",
               fontWeight: 400,
               fontSize: 36,
               letterSpacing: "-0.01em",
@@ -730,7 +730,7 @@ function PickRowView({
           className="wiko-picker-row-title truncate block"
           style={{
             fontFamily:
-              "var(--font-instrument-serif), ui-serif, Georgia, serif",
+              "var(--font-display)",
             fontSize: 16,
             color: "var(--ink)",
             lineHeight: 1.1,

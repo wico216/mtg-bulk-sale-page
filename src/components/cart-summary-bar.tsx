@@ -13,7 +13,7 @@ export default function CartSummaryBar({
 }: CartSummaryBarProps) {
   return (
     <div
-      className="wiko-cart-summary-bar"
+      className="wiko-cart-summary-bar wiko-gilt-edge wiko-gilt-edge--top"
       style={{
         position: "fixed",
         bottom: 0,
@@ -21,7 +21,9 @@ export default function CartSummaryBar({
         right: 0,
         zIndex: 40,
         borderTop: "1px solid var(--border)",
-        background: "var(--surface)",
+        background: "color-mix(in oklab, var(--surface) 88%, transparent)",
+        backdropFilter: "blur(14px)",
+        WebkitBackdropFilter: "blur(14px)",
         padding: "14px 16px",
       }}
     >
@@ -53,6 +55,8 @@ export default function CartSummaryBar({
             style={{
               fontFamily: "var(--font-display)",
               fontSize: 26,
+              fontWeight: 440,
+              color: "var(--gold)",
               fontVariantNumeric: "tabular-nums",
             }}
           >
@@ -65,13 +69,14 @@ export default function CartSummaryBar({
           style={{
             background: "var(--accent)",
             color: "var(--accent-fg)",
-            padding: "12px 22px",
-            borderRadius: 3,
+            padding: "12px 26px",
+            borderRadius: 999,
             fontSize: 13,
-            fontWeight: 500,
+            fontWeight: 600,
             letterSpacing: "0.02em",
             textDecoration: "none",
             fontFamily: "inherit",
+            boxShadow: "0 6px 18px color-mix(in oklch, var(--accent) 25%, transparent)",
           }}
         >
           Proceed to checkout

@@ -282,7 +282,7 @@ export function OrdersTable({
             className="m-0"
             style={{
               fontFamily:
-                "var(--font-instrument-serif), ui-serif, Georgia, serif",
+                "var(--font-display)",
               fontWeight: 400,
               fontSize: 44,
               letterSpacing: "-0.01em",
@@ -839,7 +839,7 @@ function OrderRow({
           className="truncate"
           style={{
             fontFamily:
-              "var(--font-instrument-serif), ui-serif, Georgia, serif",
+              "var(--font-display)",
             fontSize: 15,
             color: "var(--ink)",
             lineHeight: 1.1,
@@ -1043,7 +1043,7 @@ function EmptyState({
         style={{
           color: "var(--ink)",
           fontFamily:
-            "var(--font-instrument-serif), ui-serif, Georgia, serif",
+            "var(--font-display)",
           fontWeight: 400,
         }}
       >

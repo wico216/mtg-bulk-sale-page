@@ -446,7 +446,7 @@ export function OrderDetail({
             className="mt-1.5"
             style={{
               fontFamily:
-                "var(--font-instrument-serif), ui-serif, Georgia, serif",
+                "var(--font-display)",
               fontWeight: 400,
               fontSize: 44,
               color: "var(--ink)",
@@ -582,7 +582,7 @@ export function OrderDetail({
                         className="wiko-order-detail-item-title block truncate"
                         style={{
                           fontFamily:
-                            "var(--font-instrument-serif), ui-serif, Georgia, serif",
+                            "var(--font-display)",
                           fontSize: 16,
                           color: "var(--ink)",
                           lineHeight: 1.1,
@@ -728,7 +728,7 @@ export function OrderDetail({
                   className="tabular-nums"
                   style={{
                     fontFamily:
-                      "var(--font-instrument-serif), ui-serif, Georgia, serif",
+                      "var(--font-display)",
                     fontWeight: 400,
                     fontSize: 22,
                     color: "var(--ink)",
@@ -841,7 +841,7 @@ export function OrderDetail({
               className="m-0"
               style={{
                 fontFamily:
-                  "var(--font-instrument-serif), ui-serif, Georgia, serif",
+                  "var(--font-display)",
                 fontSize: 18,
                 color: "var(--ink)",
                 lineHeight: 1.2,

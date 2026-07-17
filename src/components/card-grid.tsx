@@ -260,7 +260,7 @@ export default function CardGrid({
             fontSize: 28,
             color: "var(--ink)",
             marginBottom: 8,
-            fontStyle: "italic",
+
           }}
         >
           The shelves are bare.
@@ -280,7 +280,7 @@ export default function CardGrid({
               fontSize: 28,
               color: "var(--ink)",
               marginBottom: 8,
-              fontStyle: "italic",
+  
             }}
           >
             Nothing here.

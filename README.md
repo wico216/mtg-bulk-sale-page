@@ -27,13 +27,13 @@ No accounts, no payment processor, no marketplace fees — just a binder collect
 
 </div>
 
-![Storefront — Arcane midnight theme](docs/screenshots/storefront.png)
+![Storefront — Velvet Case theme](docs/screenshots/storefront.png)
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/storefront-light.png" alt="Storefront in the parchment light theme" />
-      <br /><sub><b>Parchment light theme</b> — one toggle, zero flash</sub>
+      <img src="docs/screenshots/storefront-light.png" alt="Storefront in the gallery daylight theme" />
+      <br /><sub><b>Gallery daylight theme</b> — one toggle, zero flash</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/screenshots/card-modal.png" alt="Card detail modal with finish variants" />
@@ -65,7 +65,7 @@ No accounts, no payment processor, no marketplace fees — just a binder collect
 - **Checkout without the checkout** — name + email is all it takes. No account, no card number. Stock is decremented atomically; you pay in person when you pick up.
 - **Receipts for both sides** — buyer and seller each get an email the moment an order lands (and an email outage can never lose an order).
 - **New arrivals** (`/new`) — whatever the latest binder import added, newest first.
-- **Dark & light themes** — Arcane midnight by default, warm parchment if you prefer; applied pre-paint with no flash.
+- **Dark & light themes** — Velvet Case midnight by default, gallery daylight if you prefer; applied pre-paint with no flash.
 
 ## The back office
 
@@ -86,7 +86,7 @@ Everything the shopkeeper needs lives behind a Google-OAuth login locked to a si
 | Layer | Choice |
 |---|---|
 | Framework | Next.js 16 (App Router) · React 19 · TypeScript 5 |
-| Styling | Tailwind CSS v4 + a hand-rolled token system (oklch scene tokens, Instrument Serif / Inter / Geist Mono) |
+| Styling | Tailwind CSS v4 + a hand-rolled token system (oklch scene tokens, Fraunces / Inter / Geist Mono) |
 | Database | Neon Postgres via `@neondatabase/serverless` (neon-http) |
 | ORM | Drizzle ORM + Drizzle Kit |
 | Auth | Auth.js v5 — Google OAuth, single-admin allowlist, dev-only password fallback |
