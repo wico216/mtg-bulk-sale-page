@@ -8,8 +8,8 @@ import { GoogleSignInButton } from "@/components/google-sign-in-button";
 type Mode = "light" | "dark";
 const MODE_KEY = "wiko.mode";
 const SAFARI_THEME_COLOR: Record<Mode, string> = {
-  dark: "#171320",
-  light: "#f7f3ea",
+  dark: "#12101a",
+  light: "#f6f2e9",
 };
 
 function updateSafariThemeColor(mode: Mode) {
@@ -206,7 +206,7 @@ export default function Header() {
   return (
     <>
       <header
-        className="wiko-header"
+        className="wiko-header wiko-gilt-edge"
         style={{
           position: "sticky",
           top: 0,
@@ -218,7 +218,6 @@ export default function Header() {
           padding: "16px 32px",
           borderBottom: "1px solid var(--border)",
           background: "var(--bg)",
-          overflow: "hidden",
         }}
       >
         <div aria-hidden className="wiko-starfield" />
@@ -281,12 +280,15 @@ export default function Header() {
             style={{
               background: "none",
               border: "1px solid var(--border)",
-              borderRadius: 3,
-              color: "var(--ink)",
-              padding: "7px 9px",
+              borderRadius: 999,
+              color: "var(--muted)",
+              width: 34,
+              height: 34,
+              padding: 0,
               cursor: "pointer",
               display: "inline-flex",
               alignItems: "center",
+              justifyContent: "center",
               fontFamily: "inherit",
             }}
           >
@@ -297,13 +299,12 @@ export default function Header() {
             aria-label="New arrivals"
             className="wiko-header-new-link"
             style={{
-              color: "var(--ink)",
+              color: "var(--ink-soft)",
               textDecoration: "none",
-              padding: "7px 9px",
-              border: "1px solid var(--border)",
-              borderRadius: 3,
+              padding: "8px 10px",
               fontSize: 11,
-              letterSpacing: "0.08em",
+              fontWeight: 600,
+              letterSpacing: "0.12em",
               textTransform: "uppercase",
               fontFamily: "inherit",
               display: "inline-flex",
@@ -317,13 +318,12 @@ export default function Header() {
             aria-label="Check my deck"
             className="wiko-header-deck-link"
             style={{
-              color: "var(--ink)",
+              color: "var(--ink-soft)",
               textDecoration: "none",
-              padding: "7px 9px",
-              border: "1px solid var(--border)",
-              borderRadius: 3,
+              padding: "8px 10px",
               fontSize: 11,
-              letterSpacing: "0.08em",
+              fontWeight: 600,
+              letterSpacing: "0.12em",
               textTransform: "uppercase",
               fontFamily: "inherit",
               display: "inline-flex",
@@ -339,10 +339,11 @@ export default function Header() {
             style={{
               background: "none",
               border: "none",
-              color: "var(--muted)",
+              color: "var(--dim)",
               padding: "0 8px",
-              fontSize: 12,
-              letterSpacing: "0.06em",
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: "0.12em",
               textTransform: "uppercase",
               cursor: "pointer",
               fontFamily: "inherit",
@@ -358,11 +359,13 @@ export default function Header() {
               display: "inline-flex",
               alignItems: "center",
               gap: 8,
-              padding: "8px 14px 8px 12px",
-              border: "1px solid var(--border)",
-              borderRadius: 3,
-              color: "var(--ink)",
+              padding: "9px 18px 9px 15px",
+              border: "1px solid transparent",
+              borderRadius: 999,
+              background: "var(--accent)",
+              color: "var(--accent-fg)",
               textDecoration: "none",
+              boxShadow: "0 6px 18px color-mix(in oklch, var(--accent) 25%, transparent)",
             }}
           >
             <IconCart size={16} />
@@ -370,8 +373,9 @@ export default function Header() {
               className="wiko-header-satchel-label"
               style={{
                 fontSize: 11,
+                fontWeight: 700,
                 fontVariantNumeric: "tabular-nums",
-                letterSpacing: "0.08em",
+                letterSpacing: "0.1em",
                 textTransform: "uppercase",
               }}
             >
@@ -382,10 +386,10 @@ export default function Header() {
                 key={pulseKey}
                 className={pulseKey > 0 ? "wiko-cart-badge-pulse" : undefined}
                 style={{
-                  background: "var(--accent)",
-                  color: "var(--accent-fg)",
+                  background: "var(--accent-fg)",
+                  color: "var(--accent)",
                   fontSize: 10,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   minWidth: 18,
                   height: 18,
                   borderRadius: 9,
@@ -406,21 +410,25 @@ export default function Header() {
       {showLogin && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center"
-          style={{ background: "rgba(0,0,0,0.5)" }}
+          style={{
+            background: "color-mix(in oklab, var(--bg) 55%, transparent)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
+          }}
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowLogin(false);
           }}
         >
           <div
             style={{
-              background: "var(--bg)",
-              border: "1px solid var(--border)",
-              borderRadius: 6,
-              padding: 24,
+              background: "var(--surface)",
+              border: "1px solid var(--border-strong)",
+              borderRadius: 18,
+              padding: 28,
               maxWidth: 380,
               width: "100%",
               margin: 16,
-              boxShadow: "0 20px 60px rgba(0,0,0,0.4)",
+              boxShadow: "0 24px 80px rgba(0,0,0,0.45)",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
@@ -428,9 +436,9 @@ export default function Header() {
                 style={{
                   margin: 0,
                   fontFamily: "var(--font-display)",
-                  fontSize: 22,
-                  fontWeight: 400,
-                  fontStyle: "italic",
+                  fontSize: 23,
+                  fontWeight: 420,
+                  letterSpacing: "-0.01em",
                 }}
               >
                 The keeper&apos;s door

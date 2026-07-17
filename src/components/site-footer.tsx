@@ -15,14 +15,14 @@ const FOOTER_LINKS = [
 export default function SiteFooter({ style }: { style?: CSSProperties }) {
   return (
     <footer
-      className="wiko-site-footer"
+      className="wiko-site-footer wiko-gilt-edge wiko-gilt-edge--top"
       style={{
         position: "relative",
         zIndex: 1,
-        marginTop: 48,
+        marginTop: 56,
         borderTop: "1px solid var(--border)",
-        background: "var(--bg)",
-        padding: "26px 32px calc(26px + env(safe-area-inset-bottom))",
+        background: "linear-gradient(180deg, color-mix(in oklch, var(--surface) 55%, transparent), transparent)",
+        padding: "30px 32px calc(30px + env(safe-area-inset-bottom))",
         ...style,
       }}
     >
@@ -55,9 +55,9 @@ export default function SiteFooter({ style }: { style?: CSSProperties }) {
             style={{
               margin: "8px 0 0",
               fontSize: 10,
-              color: "var(--dim)",
+              color: "var(--gold-soft)",
               fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
-              letterSpacing: "0.14em",
+              letterSpacing: "0.16em",
               textTransform: "uppercase",
             }}
           >

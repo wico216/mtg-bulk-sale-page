@@ -64,7 +64,7 @@ export default function OrderSummary({
               padding: 12,
               background: "var(--surface)",
               border: "1px solid var(--border)",
-              borderRadius: 6,
+              borderRadius: 12,
             }}
           >
             {/* Thumbnail: 36px wide with MTG aspect ratio ~1:1.4 */}
@@ -180,8 +180,9 @@ export default function OrderSummary({
         <span
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: 19,
-            color: "var(--ink)",
+            fontSize: 20,
+            fontWeight: 460,
+            color: "var(--gold)",
             fontVariantNumeric: "tabular-nums",
           }}
         >

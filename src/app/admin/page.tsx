@@ -74,7 +74,7 @@ export default async function AdminPage({
           <h1
             className="m-0"
             style={{
-              fontFamily: "var(--font-instrument-serif), ui-serif, Georgia, serif",
+              fontFamily: "var(--font-display)",
               fontWeight: 400,
               fontSize: 44,
               letterSpacing: "-0.01em",

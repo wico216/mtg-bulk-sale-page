@@ -31,9 +31,9 @@ function PageShell({ children }: { children: React.ReactNode }) {
 function NewArrivalsIntro() {
   return (
     <section
-      className="wiko-storefront-intro"
+      className="wiko-storefront-intro wiko-gilt-edge"
       style={{
-        padding: "34px 32px 10px",
+        padding: "34px 32px 14px",
         borderBottom: "1px solid var(--border)",
         background:
           "linear-gradient(180deg, color-mix(in oklch, var(--surface) 72%, transparent), transparent)",
@@ -42,10 +42,11 @@ function NewArrivalsIntro() {
       <div style={{ maxWidth: 980 }}>
         <p
           style={{
-            margin: "0 0 8px",
-            color: "var(--muted)",
-            fontSize: 11,
-            letterSpacing: "0.16em",
+            margin: "0 0 10px",
+            color: "var(--gold-soft)",
+            fontSize: 10,
+            fontWeight: 600,
+            letterSpacing: "0.24em",
             textTransform: "uppercase",
             fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
           }}
@@ -56,10 +57,10 @@ function NewArrivalsIntro() {
           style={{
             margin: 0,
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(34px, 6vw, 64px)",
-            fontWeight: 400,
-            lineHeight: 0.95,
-            fontStyle: "italic",
+            fontSize: "clamp(34px, 6vw, 60px)",
+            fontWeight: 380,
+            lineHeight: 1,
+            letterSpacing: "-0.015em",
           }}
         >
           New arrivals

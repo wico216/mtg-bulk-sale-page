@@ -28,7 +28,7 @@ test("saved light mode survives hydration and reloads", async ({ page }) => {
   await page.reload();
 
   await expect.poll(rootMode).toBe("light");
-  await expect.poll(themeColor).toBe("#f7f3ea");
+  await expect.poll(themeColor).toBe("#f6f2e9");
   await expect(page.getByRole("button", { name: "Switch to dark mode" })).toBeVisible();
 
   await page.getByRole("button", { name: "Switch to dark mode" }).click();

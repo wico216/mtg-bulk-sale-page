@@ -47,16 +47,17 @@ function FinishPill({ finish }: { finish: Finish }) {
     <span
       style={{
         position: "absolute",
-        top: 6,
-        left: 6,
+        top: 8,
+        left: 8,
         zIndex: 2,
         fontSize: 9,
+        fontWeight: 600,
         fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
         letterSpacing: "0.1em",
         background: isEtched ? "#e9d5ff" : "var(--ink)",
         color: isEtched ? "#581c87" : "var(--bg)",
-        padding: "2px 5px",
-        borderRadius: 2,
+        padding: "3px 7px",
+        borderRadius: 999,
       }}
     >
       {isEtched ? "ETCHED" : "FOIL"}
@@ -178,7 +179,7 @@ export default function CardTile({
           position: "relative",
           width: "100%",
           aspectRatio: "5 / 7",
-          borderRadius: 4,
+          borderRadius: 12,
           overflow: "hidden",
           background: "var(--surface-2)",
           transition: "transform 0.18s ease, box-shadow 0.18s ease",
@@ -217,16 +218,17 @@ export default function CardTile({
           <span
             style={{
               position: "absolute",
-              top: 6,
-              left: 6,
+              top: 8,
+              left: 8,
               zIndex: 2,
               fontSize: 9,
+              fontWeight: 600,
               fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
               letterSpacing: "0.1em",
               background: "var(--ink)",
               color: "var(--bg)",
-              padding: "2px 5px",
-              borderRadius: 2,
+              padding: "3px 7px",
+              borderRadius: 999,
             }}
           >
             {variants.length} OPTIONS
@@ -245,8 +247,8 @@ export default function CardTile({
             title="Transform"
             style={{
               position: "absolute",
-              left: 6,
-              bottom: 6,
+              left: 8,
+              bottom: 8,
               zIndex: 2,
               display: "inline-flex",
               alignItems: "center",
@@ -254,8 +256,8 @@ export default function CardTile({
               gap: 5,
               minWidth: 86,
               height: 28,
-              padding: "0 8px",
-              borderRadius: 3,
+              padding: "0 10px",
+              borderRadius: 999,
               border: "1px solid rgba(17,24,39,0.18)",
               background: "rgba(255,255,255,0.92)",
               color: "#111827",
@@ -275,15 +277,15 @@ export default function CardTile({
           <span
             style={{
               position: "absolute",
-              top: 6,
-              right: 6,
+              top: 8,
+              right: 8,
               zIndex: 2,
               fontSize: 9,
               fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
               color: "var(--muted)",
               background: "var(--bg)",
-              padding: "2px 5px",
-              borderRadius: 2,
+              padding: "3px 7px",
+              borderRadius: 999,
               border: "1px solid var(--border)",
             }}
           >
@@ -294,16 +296,16 @@ export default function CardTile({
           <span
             style={{
               position: "absolute",
-              bottom: 6,
-              right: 6,
+              bottom: 8,
+              right: 8,
               zIndex: 2,
               fontSize: 10,
               fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
               background: "var(--accent)",
               color: "var(--accent-fg)",
-              padding: "2px 6px",
-              borderRadius: 2,
-              fontWeight: 500,
+              padding: "3px 8px",
+              borderRadius: 999,
+              fontWeight: 600,
             }}
           >
             ×{qty}
@@ -343,9 +345,9 @@ export default function CardTile({
             right: 8,
             zIndex: 2,
             opacity: 0,
-            width: isGrouped ? 64 : 28,
+            width: isGrouped ? 68 : 28,
             height: 28,
-            borderRadius: isGrouped ? 3 : "50%",
+            borderRadius: isGrouped ? 999 : "50%",
             background: justAdded ? "var(--accent)" : "var(--bg)",
             border: justAdded
               ? "1px solid transparent"
@@ -374,13 +376,13 @@ export default function CardTile({
           style={{
             fontFamily: "var(--font-display)",
             fontSize: 16,
-            fontWeight: 400,
+            fontWeight: 430,
             color: "var(--ink)",
             lineHeight: 1.15,
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
-            letterSpacing: "-0.005em",
+            letterSpacing: "-0.01em",
           }}
           title={displayName}
         >
@@ -449,9 +451,9 @@ export default function CardTile({
             style={{
               fontFamily: "var(--font-display)",
               fontSize: 16,
-              color: "var(--ink)",
+              color: "var(--gold)",
               fontVariantNumeric: "tabular-nums",
-              fontWeight: 400,
+              fontWeight: 460,
               flexShrink: 0,
             }}
           >

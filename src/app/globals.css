@@ -24,45 +24,53 @@
  */
 
 :root {
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
-/* Dark mode — Arcane midnight. Default when `data-mode` is unset or dark.
+/* Dark mode — the Velvet Case. Default when `data-mode` is unset or dark.
+ * A jeweler's-case palette: deep ink-violet velvet background, layered
+ * elevation surfaces, warm ivory ink, wisteria accent, and a champagne
+ * `--gold` for prices, eyebrows, and gilded hairline rules.
  * `--ink-soft`/`--dim` give the editorial-terminal inventory redesign two
  * extra ink tiers between `--ink` and `--muted` (used by row meta and
  * dim chrome like ticker separators); `--bad`/`--bad-soft` hold the
  * zero-stock red so it doesn't drift across files. */
 :root,
 html[data-mode="dark"] {
-  --bg: oklch(0.14 0.022 280);
-  --surface: oklch(0.18 0.024 280);
-  --surface-2: oklch(0.22 0.028 278);
-  --ink: oklch(0.96 0.012 85);
-  --ink-soft: oklch(0.88 0.016 85);
-  --muted: oklch(0.68 0.028 280);
-  --dim: oklch(0.46 0.024 280);
-  --border: oklch(0.27 0.026 280);
-  --border-strong: oklch(0.4 0.03 280);
-  --accent: oklch(0.72 0.16 295);
+  --bg: oklch(0.125 0.026 285);
+  --surface: oklch(0.165 0.028 285);
+  --surface-2: oklch(0.21 0.03 283);
+  --ink: oklch(0.965 0.01 90);
+  --ink-soft: oklch(0.88 0.015 90);
+  --muted: oklch(0.67 0.026 285);
+  --dim: oklch(0.45 0.024 285);
+  --border: oklch(0.245 0.026 285);
+  --border-strong: oklch(0.38 0.03 285);
+  --accent: oklch(0.74 0.145 300);
   --accent-fg: #0b0618;
+  --gold: oklch(0.8 0.09 85);
+  --gold-soft: oklch(0.68 0.07 85);
   --bad: rgb(220 38 38);
   --bad-soft: rgb(248 113 113);
   color-scheme: dark;
 }
 
-/* Light mode — warm parchment with violet-tinted ink to match the dark sibling. */
+/* Light mode — gallery daylight: warm ivory with violet-tinted ink; gold
+ * deepens to old-bronze so it still carries on parchment. */
 html[data-mode="light"] {
-  --bg: oklch(0.965 0.011 85);
-  --surface: oklch(0.94 0.014 82);
-  --surface-2: oklch(0.91 0.017 80);
-  --ink: oklch(0.2 0.035 285);
+  --bg: oklch(0.963 0.011 88);
+  --surface: oklch(0.938 0.014 85);
+  --surface-2: oklch(0.906 0.017 82);
+  --ink: oklch(0.21 0.035 285);
   --ink-soft: oklch(0.32 0.03 285);
   --muted: oklch(0.5 0.025 285);
-  --dim: oklch(0.7 0.022 285);
-  --border: oklch(0.86 0.018 75);
-  --border-strong: oklch(0.7 0.025 75);
-  --accent: oklch(0.48 0.16 295);
+  --dim: oklch(0.69 0.022 285);
+  --border: oklch(0.87 0.016 80);
+  --border-strong: oklch(0.71 0.024 80);
+  --accent: oklch(0.47 0.15 298);
   --accent-fg: #ffffff;
+  --gold: oklch(0.55 0.1 80);
+  --gold-soft: oklch(0.63 0.08 82);
   --bad: rgb(220 38 38);
   --bad-soft: rgb(220 38 38);
   color-scheme: light;
@@ -111,9 +119,43 @@ body::before {
 }
 
 /* Sticky header also paints a solid strip above itself so translucent mobile Safari
- * chrome/safe-area never shows cards scrolling behind the address bar. */
+ * chrome/safe-area never shows cards scrolling behind the address bar.
+ * The header itself is a frosted glass counter: translucent bg + blur, with
+ * the gilded hairline painted along its bottom edge. */
 .wiko-header {
   box-shadow: 0 -80px 0 80px var(--bg);
+  background: color-mix(in oklab, var(--bg) 78%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+}
+
+/* ——— Signature: the gilded hairline ———
+ * A 1px transparent→gold→transparent rule, the gold-leaf page edge of the
+ * spellbook. Used under the glass header, the storefront hero, and above
+ * the footer. Applied as an ::after so it never affects layout. */
+.wiko-gilt-edge {
+  position: relative;
+}
+.wiko-gilt-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--gold) 55%, transparent) 18%,
+    color-mix(in oklch, var(--gold) 85%, transparent) 50%,
+    color-mix(in oklch, var(--gold) 55%, transparent) 82%,
+    transparent 100%
+  );
+}
+.wiko-gilt-edge--top::after {
+  top: -1px;
+  bottom: auto;
 }
 
 /* Light mode: `screen` blend-mode washes out on parchment — swap to `multiply`. */
@@ -175,17 +217,22 @@ input[type="range"]::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* Card tile — lift + accent-tinted glow + reveal quick-add on hover AND
- * keyboard focus. The old black-only 0.12-alpha shadow was invisible on the
- * dark bg; the accent ring/glow reads in both modes (lighter alphas on
- * parchment, where dark shadows already carry). */
+/* Card tile — products sit on the velvet with real depth even at rest, then
+ * lift + accent-tinted glow + reveal quick-add on hover AND keyboard focus.
+ * The resting shadow is static (no transition cost while the virtualized
+ * grid scrolls); only hover/focus swaps it. */
+.wiko-tile .wiko-tile-image {
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--ink) 7%, transparent) inset,
+    0 10px 24px -12px rgba(0, 0, 0, 0.5);
+}
 .wiko-tile:hover .wiko-tile-image,
 .wiko-tile:focus-within .wiko-tile-image {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow:
     0 0 0 1px color-mix(in oklch, var(--accent) 55%, transparent),
     0 6px 20px color-mix(in oklch, var(--accent) 25%, transparent),
-    0 10px 28px rgba(0, 0, 0, 0.35);
+    0 14px 32px rgba(0, 0, 0, 0.4);
 }
 html[data-mode="light"] .wiko-tile:hover .wiko-tile-image,
 html[data-mode="light"] .wiko-tile:focus-within .wiko-tile-image {
@@ -206,7 +253,7 @@ html[data-mode="light"] .wiko-tile:focus-within .wiko-tile-image {
 .wiko-tile:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 12px;
 }
 
 /* Finish sheen — static iridescence on foil/etched tiles; hover/focus sweeps
@@ -301,7 +348,7 @@ html[data-mode="light"] .wiko-tile-image[data-finish]::after {
  * zinc Tailwind pulses that ignored the data-mode toggle). */
 .wiko-skeleton {
   background: var(--surface-2);
-  border-radius: 6px;
+  border-radius: 10px;
   animation: wiko-skeleton-pulse 1.6s ease-in-out infinite;
 }
 @keyframes wiko-skeleton-pulse {
@@ -314,17 +361,19 @@ html[data-mode="light"] .wiko-tile-image[data-finish]::after {
 .wiko-input {
   width: 100%;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface-2);
+  border-radius: 10px;
+  background: var(--surface);
   color: var(--ink);
-  padding: 10px 12px;
+  padding: 12px 14px;
   font-size: 14px;
   font-family: inherit;
   outline: none;
   box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .wiko-input:focus {
-  border-color: var(--accent);
+  border-color: color-mix(in oklch, var(--accent) 70%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 18%, transparent);
 }
 .wiko-input:disabled {
   opacity: 0.5;
@@ -341,9 +390,9 @@ html[data-mode="light"] .wiko-tile-image[data-finish]::after {
     position: sticky;
     top: 84px; /* 68px sticky header + 16px breathing room */
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 20px;
-    background: var(--bg);
+    border-radius: 14px;
+    padding: 24px;
+    background: var(--surface);
   }
 }
 
@@ -429,6 +478,15 @@ a { color: inherit; }
   .wiko-header { padding: 12px 14px !important; gap: 8px; }
   .wiko-header-mascot svg { width: 32px !important; height: 32px !important; }
   .wiko-header-brand { gap: 10px !important; }
+  .wiko-header-new-link,
+  .wiko-header-deck-link {
+    padding: 7px 6px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.08em !important;
+  }
+  .wiko-header-actions a[aria-label="Cart"] {
+    padding: 8px 12px !important;
+  }
   .wiko-header-title {
     font-size: 19px !important;
     /* nowrap text otherwise paints past its flex box, under the action
@@ -1515,10 +1573,10 @@ a { color: inherit; }
   margin: 0 0 10px;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  font-weight: 600;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--gold-soft);
 }
 
 .wiko-deck-check-hero,
@@ -1526,7 +1584,7 @@ a { color: inherit; }
 .wiko-deck-check-collapsed-entry,
 .wiko-deck-check-results {
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 16px;
   background: var(--surface);
 }
 
@@ -1557,6 +1615,7 @@ a { color: inherit; }
   font-family: var(--font-display);
   font-size: clamp(26px, 4vw, 38px);
   font-weight: 400;
+  letter-spacing: -0.015em;
   line-height: 1;
   color: var(--ink);
 }
@@ -1572,15 +1631,15 @@ a { color: inherit; }
 .wiko-deck-check-section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 380;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 
 .wiko-deck-check-title {
   max-width: 760px;
-  font-size: clamp(38px, 7vw, 72px);
-  line-height: 0.92;
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 0.96;
 }
 
 .wiko-deck-check-title em {
@@ -1638,11 +1697,18 @@ a { color: inherit; }
   resize: vertical;
   min-height: 180px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--bg);
   color: var(--ink);
   padding: 14px;
   font: 13px/1.55 ui-monospace, "SF Mono", Menlo, monospace;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wiko-deck-check-input:focus {
+  border-color: color-mix(in oklch, var(--accent) 70%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 18%, transparent);
 }
 
 .wiko-deck-check-moxfield-board {
@@ -1741,25 +1807,31 @@ a { color: inherit; }
 .wiko-primary-button,
 .wiko-secondary-button,
 .wiko-secondary-link {
-  min-height: 40px;
-  border-radius: 4px;
-  padding: 10px 14px;
+  min-height: 42px;
+  border-radius: 999px;
+  padding: 10px 20px;
   font-family: inherit;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: filter 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .wiko-primary-button {
   border: 0;
   background: var(--accent);
   color: var(--accent-fg);
+  box-shadow: 0 6px 18px color-mix(in oklch, var(--accent) 22%, transparent);
+}
+
+.wiko-primary-button:hover:not(:disabled) {
+  filter: brightness(1.08);
 }
 
 .wiko-primary-button:disabled,
@@ -1822,9 +1894,15 @@ a { color: inherit; }
 
 .wiko-secondary-button,
 .wiko-secondary-link {
-  border: 1px solid var(--border);
-  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  background: transparent;
   color: var(--ink);
+}
+
+.wiko-secondary-button:hover:not(:disabled),
+.wiko-secondary-link:hover {
+  border-color: color-mix(in oklch, var(--gold) 50%, var(--border-strong));
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
 }
 
 .wiko-deck-check-error,
@@ -1916,7 +1994,7 @@ a { color: inherit; }
   gap: 16px;
   align-items: stretch;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 14px;
   background: var(--bg);
 }

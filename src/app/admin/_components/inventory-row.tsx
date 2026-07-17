@@ -63,7 +63,7 @@ function densityConfig(density: RowDensity): DensityConfig {
         artW: 64,
         artH: 88,
         paddingY: "14px",
-        titleFamily: "var(--font-instrument-serif), ui-serif, Georgia, serif",
+        titleFamily: "var(--font-display)",
         titleSize: "18px",
         gridTemplate: "20px 64px minmax(0,1fr) auto 110px 110px 80px 28px",
       };
@@ -74,7 +74,7 @@ function densityConfig(density: RowDensity): DensityConfig {
         artW: 44,
         artH: 60,
         paddingY: "10px",
-        titleFamily: "var(--font-instrument-serif), ui-serif, Georgia, serif",
+        titleFamily: "var(--font-display)",
         titleSize: "16px",
         gridTemplate: "20px 44px minmax(0,1fr) auto 90px 96px 64px 28px",
       };

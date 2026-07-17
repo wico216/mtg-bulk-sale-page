@@ -44,11 +44,12 @@ const submitButtonStyle: React.CSSProperties = {
   background: "var(--accent)",
   color: "var(--accent-fg)",
   border: "none",
-  borderRadius: 3,
+  borderRadius: 999,
   fontWeight: 600,
   letterSpacing: "0.02em",
   fontFamily: "inherit",
   cursor: "pointer",
+  boxShadow: "0 6px 18px color-mix(in oklch, var(--accent) 22%, transparent)",
 };
 
 const reassuranceStyle: React.CSSProperties = {
@@ -196,8 +197,9 @@ export default function CheckoutClient({ cards }: CheckoutClientProps) {
           style={{
             margin: "0 0 8px",
             fontFamily: "var(--font-display)",
-            fontSize: 24,
-            fontStyle: "italic",
+            fontSize: 26,
+            fontWeight: 400,
+            letterSpacing: "-0.01em",
             color: "var(--ink)",
           }}
         >
@@ -212,12 +214,13 @@ export default function CheckoutClient({ cards }: CheckoutClientProps) {
             display: "inline-block",
             background: "var(--accent)",
             color: "var(--accent-fg)",
-            padding: "10px 18px",
-            borderRadius: 3,
+            padding: "11px 22px",
+            borderRadius: 999,
             fontSize: 13,
-            fontWeight: 500,
+            fontWeight: 600,
             letterSpacing: "0.02em",
             textDecoration: "none",
+            boxShadow: "0 6px 18px color-mix(in oklch, var(--accent) 22%, transparent)",
           }}
         >
           Browse cards
@@ -234,10 +237,9 @@ export default function CheckoutClient({ cards }: CheckoutClientProps) {
           style={{
             margin: "0 0 24px",
             fontFamily: "var(--font-display)",
-            fontSize: 32,
+            fontSize: 34,
             fontWeight: 400,
-            fontStyle: "italic",
-            letterSpacing: "-0.005em",
+            letterSpacing: "-0.015em",
           }}
         >
           Checkout
@@ -376,7 +378,7 @@ export default function CheckoutClient({ cards }: CheckoutClientProps) {
                     marginTop: 16,
                     border: "1px solid var(--bad)",
                     background: "color-mix(in oklch, var(--bad) 12%, var(--bg))",
-                    borderRadius: 6,
+                    borderRadius: 12,
                     padding: "12px 14px",
                     fontSize: 13,
                     color: "var(--ink)",
@@ -403,7 +405,7 @@ export default function CheckoutClient({ cards }: CheckoutClientProps) {
 
       {/* Sticky mobile submit bar (D-06) */}
       <div
-        className="md:hidden"
+        className="md:hidden wiko-gilt-edge wiko-gilt-edge--top"
         style={{
           position: "fixed",
           bottom: 0,
@@ -411,7 +413,9 @@ export default function CheckoutClient({ cards }: CheckoutClientProps) {
           right: 0,
           zIndex: 40,
           borderTop: "1px solid var(--border)",
-          background: "var(--surface)",
+          background: "color-mix(in oklab, var(--surface) 88%, transparent)",
+          backdropFilter: "blur(14px)",
+          WebkitBackdropFilter: "blur(14px)",
           padding: "12px 16px calc(12px + env(safe-area-inset-bottom))",
         }}
       >

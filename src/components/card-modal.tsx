@@ -160,14 +160,15 @@ const btnPrimary: React.CSSProperties = {
   background: "var(--accent)",
   color: "var(--accent-fg)",
   border: "none",
-  padding: "12px 22px",
+  padding: "12px 24px",
   fontSize: 13,
-  fontWeight: 500,
+  fontWeight: 600,
   letterSpacing: "0.02em",
-  borderRadius: 3,
+  borderRadius: 999,
   cursor: "pointer",
   fontFamily: "inherit",
   textDecoration: "none",
+  boxShadow: "0 6px 18px color-mix(in oklch, var(--accent) 22%, transparent)",
 };
 
 const btnStep: React.CSSProperties = {
@@ -194,13 +195,13 @@ const btnGhost: React.CSSProperties = {
 };
 
 const btnSecondary: React.CSSProperties = {
-  background: "var(--surface-2)",
+  background: "transparent",
   color: "var(--ink)",
-  border: "1px solid var(--border)",
-  padding: "10px 14px",
+  border: "1px solid var(--border-strong)",
+  padding: "10px 18px",
   fontSize: 12,
   fontWeight: 500,
-  borderRadius: 3,
+  borderRadius: 999,
   cursor: "pointer",
   fontFamily: "inherit",
   textDecoration: "none",
@@ -318,8 +319,9 @@ export default function CardModal({
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(0,0,0,0.5)",
-        backdropFilter: "blur(2px)",
+        background: "color-mix(in oklab, var(--bg) 55%, transparent)",
+        backdropFilter: "blur(10px)",
+        WebkitBackdropFilter: "blur(10px)",
         zIndex: 100,
         display: "flex",
         alignItems: "center",
@@ -335,15 +337,15 @@ export default function CardModal({
         onClick={(e) => e.stopPropagation()}
         onKeyDown={trapFocus}
         style={{
-          background: "var(--bg)",
+          background: "var(--surface)",
           color: "var(--ink)",
           width: "100%",
           maxWidth: 760,
           maxHeight: "90vh",
           overflowY: "auto",
-          borderRadius: 6,
-          border: "1px solid var(--border)",
-          boxShadow: "0 20px 60px rgba(0,0,0,0.4)",
+          borderRadius: 18,
+          border: "1px solid var(--border-strong)",
+          boxShadow: "0 24px 80px rgba(0,0,0,0.45)",
           display: "grid",
           gridTemplateColumns: "minmax(0, 260px) 1fr",
           gap: 0,
@@ -440,7 +442,7 @@ export default function CardModal({
                   background: "var(--surface-2)",
                   color: "var(--ink)",
                   border: "1px solid var(--border)",
-                  borderRadius: 3,
+                  borderRadius: 999,
                   cursor: "pointer",
                   fontFamily: "inherit",
                   fontSize: 12,
@@ -463,10 +465,10 @@ export default function CardModal({
                 style={{
                   margin: 0,
                   fontFamily: "var(--font-display)",
-                  fontSize: 28,
-                  fontWeight: 400,
+                  fontSize: 29,
+                  fontWeight: 420,
                   lineHeight: 1.05,
-                  letterSpacing: "-0.005em",
+                  letterSpacing: "-0.015em",
                 }}
               >
                 {card.name}
@@ -614,6 +616,8 @@ export default function CardModal({
                     style={{
                       fontFamily: "var(--font-display)",
                       fontSize: 30,
+                      fontWeight: 440,
+                      color: "var(--gold)",
                       lineHeight: 1,
                       fontVariantNumeric: "tabular-nums",
                     }}
@@ -651,7 +655,7 @@ export default function CardModal({
                           gap: 12,
                           padding: "12px 14px",
                           border: "1px solid var(--border)",
-                          borderRadius: 4,
+                          borderRadius: 12,
                           background: "var(--surface-2)",
                         }}
                       >
@@ -743,6 +747,8 @@ export default function CardModal({
                     style={{
                       fontFamily: "var(--font-display)",
                       fontSize: 30,
+                      fontWeight: 440,
+                      color: "var(--gold)",
                       lineHeight: 1,
                       fontVariantNumeric: "tabular-nums",
                     }}

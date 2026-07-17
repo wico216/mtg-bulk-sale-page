@@ -33,12 +33,13 @@ const accentLinkStyle: React.CSSProperties = {
   display: "inline-block",
   background: "var(--accent)",
   color: "var(--accent-fg)",
-  padding: "11px 18px",
-  borderRadius: 3,
+  padding: "11px 22px",
+  borderRadius: 999,
   fontSize: 13,
-  fontWeight: 500,
+  fontWeight: 600,
   letterSpacing: "0.02em",
   textDecoration: "none",
+  boxShadow: "0 6px 18px color-mix(in oklch, var(--accent) 22%, transparent)",
 };
 
 export default function ConfirmationClient() {
@@ -71,8 +72,9 @@ export default function ConfirmationClient() {
           style={{
             margin: "0 0 24px",
             fontFamily: "var(--font-display)",
-            fontSize: 24,
-            fontStyle: "italic",
+            fontSize: 26,
+            fontWeight: 400,
+            letterSpacing: "-0.01em",
             color: "var(--ink)",
           }}
         >
@@ -122,11 +124,12 @@ export default function ConfirmationClient() {
       {/* Checkmark icon */}
       <div
         style={{
-          width: 64,
-          height: 64,
+          width: 68,
+          height: 68,
           borderRadius: "50%",
           background: "color-mix(in oklch, var(--accent) 16%, transparent)",
-          border: "1px solid color-mix(in oklch, var(--accent) 45%, transparent)",
+          border: "1px solid color-mix(in oklch, var(--gold) 50%, transparent)",
+          boxShadow: "0 0 40px color-mix(in oklch, var(--accent) 20%, transparent)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -154,10 +157,9 @@ export default function ConfirmationClient() {
         style={{
           margin: "0 0 10px",
           fontFamily: "var(--font-display)",
-          fontSize: 32,
+          fontSize: 34,
           fontWeight: 400,
-          fontStyle: "italic",
-          letterSpacing: "-0.005em",
+          letterSpacing: "-0.015em",
         }}
       >
         Order placed!

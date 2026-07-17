@@ -161,7 +161,7 @@ test("checkout keeps one submit button and uses a sticky desktop summary rail", 
   expect(desktopLayout.railTop).toBeGreaterThanOrEqual(83);
   expect(desktopLayout.railTop).toBeLessThanOrEqual(85);
   expect(desktopLayout.railBorderTopWidth).toBe("1px");
-  expect(desktopLayout.railPaddingTop).toBe("20px");
+  expect(desktopLayout.railPaddingTop).toBe("24px");
   expect(desktopLayout.railLeft).toBeGreaterThan(desktopLayout.formRight);
 
   await page.setViewportSize({ width: 390, height: 844 });

@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter, Geist_Mono } from "next/font/google";
+import { Fraunces, Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  weight: "400",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
+  axes: ["opsz"],
 });
 
 const inter = Inter({
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#171320",
+  themeColor: "#12101a",
   colorScheme: "dark light",
 };
 
@@ -39,7 +39,7 @@ const modeInitScript = `(() => {
     const stored = localStorage.getItem("wiko.mode");
     const mode = stored === "light" || stored === "dark" ? stored : "dark";
     document.documentElement.setAttribute("data-mode", mode);
-    const themeColor = mode === "light" ? "#f7f3ea" : "#171320";
+    const themeColor = mode === "light" ? "#f6f2e9" : "#12101a";
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -61,7 +61,7 @@ export default function RootLayout({
       data-mode="dark"
       data-theme="arcane"
       suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/* First child of body: runs synchronously before children paint so a

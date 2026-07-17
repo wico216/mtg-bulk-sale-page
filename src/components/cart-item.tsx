@@ -16,11 +16,11 @@ interface CartItemProps {
 const rowShell: React.CSSProperties = {
   display: "flex",
   alignItems: "center",
-  gap: 12,
-  padding: 12,
+  gap: 14,
+  padding: 14,
   background: "var(--surface)",
   border: "1px solid var(--border)",
-  borderRadius: 6,
+  borderRadius: 14,
 };
 
 const stepBtn: React.CSSProperties = {
@@ -125,10 +125,11 @@ export default function CartItem({
           position: "relative",
           width: 48,
           height: 67,
-          borderRadius: 3,
+          borderRadius: 6,
           overflow: "hidden",
           background: "var(--surface-2)",
           flexShrink: 0,
+          boxShadow: "0 4px 12px -6px rgba(0,0,0,0.4)",
         }}
       >
         {card.imageUrl ? (
@@ -203,6 +204,8 @@ export default function CartItem({
             margin: "6px 0 0",
             fontFamily: "var(--font-display)",
             fontSize: 16,
+            fontWeight: 460,
+            color: "var(--gold)",
             fontVariantNumeric: "tabular-nums",
           }}
         >
@@ -233,7 +236,7 @@ export default function CartItem({
               textAlign: "center",
               fontSize: 13,
               border: "1px solid var(--border-strong)",
-              borderRadius: 4,
+              borderRadius: 8,
               padding: "4px 0",
               background: "var(--bg)",
               color: "var(--ink)",
