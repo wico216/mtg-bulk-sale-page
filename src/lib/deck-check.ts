@@ -853,16 +853,28 @@ export async function resolveDeckCheckIdentities(
   inventory: PublicCard[],
 ): Promise<Map<string, DeckCheckInventoryIdentity>> {
   const identities = new Map<string, DeckCheckInventoryIdentity>();
-  const inventoryIds = inventory
-    .map((card) => card.scryfallId)
-    .filter((id): id is string => Boolean(id));
+  const requestedNames = new Set(requests.map((request) => normalizeCardName(request.name)));
   const requestIds = requests
     .map((request) => request.scryfallId)
     .filter((id): id is string => Boolean(id));
+  const requestedScryfallIds = new Set(requestIds);
+  const inventoryCandidates = inventory.filter((card) => {
+    const scryfallId = card.scryfallId;
+    return Boolean(
+      scryfallId &&
+      (requestedScryfallIds.has(scryfallId) || requestedNames.has(normalizeCardName(card.name))),
+    );
+  });
+  const inventoryIds = inventoryCandidates
+    .map((card) => card.scryfallId)
+    .filter((id): id is string => Boolean(id));
 
+  // Matching already uses exact Scryfall IDs and normalized names. Resolving
+  // every unrelated inventory printing made each public deck check scan the
+  // whole catalog through Scryfall before returning any result.
   const cardsById = await fetchCardsByScryfallIds([...inventoryIds, ...requestIds]);
 
-  for (const card of inventory) {
+  for (const card of inventoryCandidates) {
     const resolved = card.scryfallId ? cardsById.get(card.scryfallId) : undefined;
     identities.set(card.id, {
       scryfallId: card.scryfallId,
